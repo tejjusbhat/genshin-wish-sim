@@ -1,0 +1,5 @@
+# Pinned for reproducible deploys; bump deliberately and rerun the tests.
+fastapi==0.166.0
+uvicorn[standard]==0.56.0
+pydantic==2.14.4
+numpy==2.4.6

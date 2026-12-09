@@ -1,0 +1,348 @@
+{
+ "rows": [
+  {
+   "group": "Character",
+   "label": "C0",
+   "fresh": {
+    "lucky": 32,
+    "typical": 74,
+    "unlucky": 141,
+    "mean": 85.6
+   },
+   "guaranteed": {
+    "lucky": 17,
+    "typical": 70,
+    "unlucky": 74,
+    "mean": 57.8
+   }
+  },
+  {
+   "group": "Character",
+   "label": "C1",
+   "fresh": {
+    "lucky": 96,
+    "typical": 164,
+    "unlucky": 233,
+    "mean": 168.2
+   },
+   "guaranteed": {
+    "lucky": 82,
+    "typical": 143,
+    "unlucky": 209,
+    "mean": 142.1
+   }
+  },
+  {
+   "group": "Character",
+   "label": "C2",
+   "fresh": {
+    "lucky": 163,
+    "typical": 246,
+    "unlucky": 323,
+    "mean": 243.7
+   },
+   "guaranteed": {
+    "lucky": 148,
+    "typical": 219,
+    "unlucky": 290,
+    "mean": 222.4
+   }
+  },
+  {
+   "group": "Character",
+   "label": "C3",
+   "fresh": {
+    "lucky": 231,
+    "typical": 326,
+    "unlucky": 414,
+    "mean": 323.8
+   },
+   "guaranteed": {
+    "lucky": 215,
+    "typical": 299,
+    "unlucky": 378,
+    "mean": 297.6
+   }
+  },
+  {
+   "group": "Character",
+   "label": "C4",
+   "fresh": {
+    "lucky": 301,
+    "typical": 404,
+    "unlucky": 496,
+    "mean": 401.0
+   },
+   "guaranteed": {
+    "lucky": 282,
+    "typical": 379,
+    "unlucky": 474,
+    "mean": 377.7
+   }
+  },
+  {
+   "group": "Character",
+   "label": "C5",
+   "fresh": {
+    "lucky": 371,
+    "typical": 482,
+    "unlucky": 585,
+    "mean": 479.4
+   },
+   "guaranteed": {
+    "lucky": 351,
+    "typical": 457,
+    "unlucky": 555,
+    "mean": 454.8
+   }
+  },
+  {
+   "group": "Character",
+   "label": "C6",
+   "fresh": {
+    "lucky": 441,
+    "typical": 560,
+    "unlucky": 672,
+    "mean": 557.5
+   },
+   "guaranteed": {
+    "lucky": 421,
+    "typical": 536,
+    "unlucky": 642,
+    "mean": 533.2
+   }
+  },
+  {
+   "group": "Weapon",
+   "label": "R1",
+   "fresh": {
+    "lucky": 34,
+    "typical": 73,
+    "unlucky": 124,
+    "mean": 80.8
+   },
+   "guaranteed": {
+    "lucky": 15,
+    "typical": 61,
+    "unlucky": 65,
+    "mean": 50.7
+   }
+  },
+  {
+   "group": "Weapon",
+   "label": "R2",
+   "fresh": {
+    "lucky": 95,
+    "typical": 162,
+    "unlucky": 226,
+    "mean": 159.1
+   },
+   "guaranteed": {
+    "lucky": 74,
+    "typical": 126,
+    "unlucky": 183,
+    "mean": 128.6
+   }
+  },
+  {
+   "group": "Weapon",
+   "label": "R3",
+   "fresh": {
+    "lucky": 159,
+    "typical": 241,
+    "unlucky": 310,
+    "mean": 237.2
+   },
+   "guaranteed": {
+    "lucky": 137,
+    "typical": 207,
+    "unlucky": 274,
+    "mean": 206.4
+   }
+  },
+  {
+   "group": "Weapon",
+   "label": "R4",
+   "fresh": {
+    "lucky": 227,
+    "typical": 316,
+    "unlucky": 404,
+    "mean": 315.4
+   },
+   "guaranteed": {
+    "lucky": 203,
+    "typical": 287,
+    "unlucky": 365,
+    "mean": 284.7
+   }
+  },
+  {
+   "group": "Weapon",
+   "label": "R5",
+   "fresh": {
+    "lucky": 295,
+    "typical": 395,
+    "unlucky": 491,
+    "mean": 393.7
+   },
+   "guaranteed": {
+    "lucky": 269,
+    "typical": 365,
+    "unlucky": 454,
+    "mean": 362.9
+   }
+  },
+  {
+   "group": "Character + weapon",
+   "label": "C0 R1",
+   "fresh": {
+    "lucky": 97,
+    "typical": 165,
+    "unlucky": 236,
+    "mean": 165.8
+   },
+   "guaranteed": {
+    "lucky": 68,
+    "typical": 117,
+    "unlucky": 137,
+    "mean": 107.9
+   }
+  },
+  {
+   "group": "Character + weapon",
+   "label": "C1 R1",
+   "fresh": {
+    "lucky": 162,
+    "typical": 248,
+    "unlucky": 331,
+    "mean": 246.3
+   },
+   "guaranteed": {
+    "lucky": 128,
+    "typical": 197,
+    "unlucky": 263,
+    "mean": 190.3
+   }
+  },
+  {
+   "group": "Character + weapon",
+   "label": "C2 R1",
+   "fresh": {
+    "lucky": 231,
+    "typical": 325,
+    "unlucky": 409,
+    "mean": 321.8
+   },
+   "guaranteed": {
+    "lucky": 191,
+    "typical": 272,
+    "unlucky": 345,
+    "mean": 270.5
+   }
+  },
+  {
+   "group": "Character + weapon",
+   "label": "C3 R1",
+   "fresh": {
+    "lucky": 302,
+    "typical": 404,
+    "unlucky": 501,
+    "mean": 402.4
+   },
+   "guaranteed": {
+    "lucky": 258,
+    "typical": 348,
+    "unlucky": 428,
+    "mean": 345.6
+   }
+  },
+  {
+   "group": "Character + weapon",
+   "label": "C6 R1",
+   "fresh": {
+    "lucky": 511,
+    "typical": 638,
+    "unlucky": 757,
+    "mean": 635.3
+   },
+   "guaranteed": {
+    "lucky": 465,
+    "typical": 583,
+    "unlucky": 692,
+    "mean": 580.7
+   }
+  },
+  {
+   "group": "Character + weapon",
+   "label": "C6 R5",
+   "fresh": {
+    "lucky": 796,
+    "typical": 950,
+    "unlucky": 1097,
+    "mean": 947.6
+   },
+   "guaranteed": {
+    "lucky": 747,
+    "typical": 896,
+    "unlucky": 1035,
+    "mean": 893.2
+   }
+  },
+  {
+   "group": "Two characters",
+   "label": "Both C0 R1",
+   "fresh": {
+    "lucky": 205,
+    "typical": 294,
+    "unlucky": 391,
+    "mean": 296.3
+   },
+   "guaranteed": {
+    "lucky": 193,
+    "typical": 270,
+    "unlucky": 344,
+    "mean": 270.1
+   }
+  },
+  {
+   "group": "Two characters",
+   "label": "Both C2 R1",
+   "fresh": {
+    "lucky": 484,
+    "typical": 610,
+    "unlucky": 731,
+    "mean": 608.4
+   },
+   "guaranteed": {
+    "lucky": 467,
+    "typical": 584,
+    "unlucky": 695,
+    "mean": 582.4
+   }
+  },
+  {
+   "group": "Two characters",
+   "label": "Both C6 R5",
+   "fresh": {
+    "lucky": 1522,
+    "typical": 1731,
+    "unlucky": 1935,
+    "mean": 1729.1
+   },
+   "guaranteed": {
+    "lucky": 1493,
+    "typical": 1697,
+    "unlucky": 1899,
+    "mean": 1696.4
+   }
+  }
+ ],
+ "caps": {
+  "character_c2_mean": 243.7,
+  "weapon_r1_mean": 80.8
+ },
+ "fingerprint": "19204528fa105bc5",
+ "trials": 50000,
+ "primogems_per_fate": 160,
+ "generated": "2026-12-09"
+}

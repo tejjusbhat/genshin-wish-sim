@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest>=8
+httpx>=0.27
+playwright>=1.40    # optional: browser checks
+pip-audit>=2.7      # optional: dependency vulnerability scan

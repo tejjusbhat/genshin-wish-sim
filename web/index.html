@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Monte Carlo wish simulator for Genshin Impact: pity, 50/50, Capturing Radiance, Epitomized Path and starglitter.">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:,">
+  <title>Wish Simulator</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">Wish Simulator</a>
+      <nav aria-label="Site"><a href="/" aria-current="page">Simulator</a><a href="/recommendations.html">Recommendations</a><a href="#model">Model</a><button type="button" id="key-button" class="link">Access key</button></nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <h1>Wish simulator</h1>
+      <p>Estimate what a pile of fates turns into, with pity, 50/50s and starglitter refunds simulated wish by wish.</p>
+    </div>
+
+    <div class="layout">
+      <form id="setup" class="panel setup" autocomplete="off" novalidate>
+        <fieldset>
+          <legend>Banner</legend>
+          <div class="segmented" role="radiogroup" aria-label="Banner">
+            <label><input type="radio" name="banner" value="character" checked><span>Character</span></label>
+            <label><input type="radio" name="banner" value="weapon"><span>Weapon</span></label>
+            <label><input type="radio" name="banner" value="standard"><span>Standard</span></label>
+            <label><input type="radio" name="banner" value="whale"><span>Whale</span></label>
+          </div>
+          <p class="hint" id="banner-note"></p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Wishes</legend>
+          <div class="grid-2">
+            <label class="field" for="primogems"><span>Primogems</span>
+              <input id="primogems" name="primogems" type="number" inputmode="numeric" min="0" step="160" value="0"></label>
+            <label class="field" for="intertwined" data-fate="intertwined"><span>Intertwined Fates</span>
+              <input id="intertwined" name="intertwined" type="number" inputmode="numeric" min="0" value="0"></label>
+            <label class="field" for="acquaint" data-fate="acquaint"><span>Acquaint Fates</span>
+              <input id="acquaint" name="acquaint" type="number" inputmode="numeric" min="0" value="0"></label>
+          </div>
+          <p class="summary" id="wish-total"></p>
+        </fieldset>
+
+        <fieldset data-banners="character weapon standard">
+          <legend>Pity</legend>
+          <div class="grid-2">
+            <label class="field" for="pity5"><span>5★ pity</span>
+              <input id="pity5" name="pity5" type="number" inputmode="numeric" min="0" max="89" value="0"></label>
+            <label class="field" for="pity4"><span>4★ pity</span>
+              <input id="pity4" name="pity4" type="number" inputmode="numeric" min="0" max="9" value="0"></label>
+          </div>
+          <label class="check" data-banners="character weapon"><input type="checkbox" id="guar5">
+            <span id="guar5-label"></span></label>
+          <label class="check" data-banners="character weapon"><input type="checkbox" id="guar4">
+            <span>Last 4★ was off-rate (next one is featured)</span></label>
+          <label class="field" for="radiance" data-banners="character"><span>50/50s lost since your last win</span>
+            <select id="radiance" name="radiance">
+              <option value="new" selected>New account (no 50/50 yet)</option>
+              <option value="0">0 (won the last one)</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3 (next 50/50 is won)</option>
+            </select></label>
+          <p class="hint" data-banners="character">If your last win was Capturing Radiance, pick 1.</p>
+          <label class="check" data-banners="weapon"><input type="checkbox" id="epitomized" checked>
+            <span>Epitomized Path is set</span></label>
+          <label class="check" data-banners="weapon" data-needs="epitomized"><input type="checkbox" id="fatepoint">
+            <span>Already holding the fate point</span></label>
+        </fieldset>
+
+        <fieldset data-banners="character weapon">
+          <legend>Collection</legend>
+          <label class="field" for="owned"><span id="owned-label"></span>
+            <select id="owned" name="owned"></select></label>
+          <label class="field" for="third4" data-banners="character"><span>Banner 4★ that is not C6 yet</span>
+            <select id="third4" name="third4"></select></label>
+        </fieldset>
+
+        <fieldset data-banners="whale">
+          <legend>Character banner</legend>
+          <div class="grid-2">
+            <label class="field" for="c-pity5"><span>5★ pity</span>
+              <input id="c-pity5" type="number" inputmode="numeric" min="0" max="89" value="0"></label>
+            <label class="field" for="c-pity4"><span>4★ pity</span>
+              <input id="c-pity4" type="number" inputmode="numeric" min="0" max="9" value="0"></label>
+          </div>
+          <label class="check"><input type="checkbox" id="c-guar5">
+            <span>Lost the last 50/50 (next 5★ is the featured character)</span></label>
+          <label class="check"><input type="checkbox" id="c-guar4">
+            <span>Last 4★ was off-rate (next one is featured)</span></label>
+          <label class="field" for="c-radiance"><span>50/50s lost since your last win</span>
+            <select id="c-radiance">
+              <option value="new" selected>New account (no 50/50 yet)</option>
+              <option value="0">0 (won the last one)</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3 (next 50/50 is won)</option>
+            </select></label>
+          <p class="hint">If your last win was Capturing Radiance, pick 1. Pity carries from character A to B.</p>
+        </fieldset>
+
+        <fieldset data-banners="whale">
+          <legend>Weapon banner</legend>
+          <div class="grid-2">
+            <label class="field" for="w-pity5"><span>5★ pity</span>
+              <input id="w-pity5" type="number" inputmode="numeric" min="0" max="76" value="0"></label>
+            <label class="field" for="w-pity4"><span>4★ pity</span>
+              <input id="w-pity4" type="number" inputmode="numeric" min="0" max="8" value="0"></label>
+          </div>
+          <label class="check"><input type="checkbox" id="w-guar5">
+            <span>Last 5★ was not a featured weapon (next one is)</span></label>
+          <label class="check"><input type="checkbox" id="w-guar4">
+            <span>Last 4★ was off-rate (next one is featured)</span></label>
+          <label class="check"><input type="checkbox" id="w-fatepoint">
+            <span>Holding a fate point on the first weapon</span></label>
+        </fieldset>
+
+        <fieldset data-banners="whale">
+          <legend>Characters</legend>
+          <p class="hint unit-head">Character A</p>
+          <div class="grid-2">
+            <label class="field" for="a-char-owned"><span>Own</span><select id="a-char-owned"></select></label>
+            <label class="field" for="a-char-goal"><span>Goal</span><select id="a-char-goal"></select></label>
+            <label class="field" for="a-wep-owned"><span>Signature weapon, own</span><select id="a-wep-owned"></select></label>
+            <label class="field" for="a-wep-goal"><span>Weapon goal</span><select id="a-wep-goal"></select></label>
+          </div>
+          <label class="check"><input type="checkbox" id="unit-b"><span>Plan a second character (B)</span></label>
+          <div id="unit-b-fields" hidden>
+            <p class="hint unit-head">Character B</p>
+            <div class="grid-2">
+              <label class="field" for="b-char-owned"><span>Own</span><select id="b-char-owned"></select></label>
+              <label class="field" for="b-char-goal"><span>Goal</span><select id="b-char-goal"></select></label>
+              <label class="field" for="b-wep-owned"><span>Signature weapon, own</span><select id="b-wep-owned"></select></label>
+              <label class="field" for="b-wep-goal"><span>Weapon goal</span><select id="b-wep-goal"></select></label>
+            </div>
+          </div>
+          <p class="hint">Pull order: A to C0, weapon A to R1, B to C0, weapon B to R1; then A, weapon A, B, weapon B up to their goals.</p>
+        </fieldset>
+
+        <fieldset data-banners="character weapon standard">
+          <legend>Goal</legend>
+          <div class="segmented" role="radiogroup" aria-label="Goal">
+            <label><input type="radio" name="goal-mode" value="spend" checked><span>Spend what I have</span></label>
+            <label><input type="radio" name="goal-mode" value="reach"><span>Reach a goal</span></label>
+          </div>
+          <label class="field" for="goal" id="goal-field" hidden><span id="goal-label"></span>
+            <select id="goal" name="goal"></select></label>
+        </fieldset>
+
+        <details class="advanced">
+          <summary>Advanced</summary>
+          <div class="grid-2">
+            <label class="field" for="trials"><span>Simulations</span>
+              <select id="trials">
+                <option value="10000">10,000</option>
+                <option value="50000" selected>50,000</option>
+                <option value="100000">100,000</option>
+                <option value="200000">200,000</option>
+              </select></label>
+            <label class="field" for="seed"><span>Seed (optional)</span>
+              <input id="seed" type="number" inputmode="numeric" min="0" placeholder="random"></label>
+            <label class="field" for="win5050" data-banners="character whale"><span>50/50 win rate, %</span>
+              <input id="win5050" type="number" min="30" max="70" step="0.5" value="50"></label>
+            <label class="field" for="radiance2" data-banners="character whale"><span>Extra win chance after 2 losses, %</span>
+              <input id="radiance2" type="number" min="0" max="100" step="1" value="10"></label>
+          </div>
+        </details>
+
+        <button type="submit" id="run" class="primary">Run simulation</button>
+        <p class="error" id="error" role="alert" hidden></p>
+      </form>
+
+      <section id="results" class="results" aria-live="polite" aria-busy="false">
+        <div class="empty panel">
+          <h2>No run yet</h2>
+          <p>Set your fates and pity on the left, then run the simulation.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel model" id="model">
+      <h2>How it is modelled</h2>
+      <dl>
+        <dt>Pity</dt>
+        <dd>Character and standard: 0.6% 5★ with soft pity from wish 74, hard pity at 90. Weapon: 0.7% with soft pity from 63, hard pity at 77. 4★ base rates are 5.1% and 6%, soft pity at 9 and 8. A 5★ takes priority over a 4★ and does not reset 4★ pity (genshin-wishes.com, 25M wishes).</dd>
+        <dt>Character 50/50</dt>
+        <dd>Each lost 50/50 raises a hidden Capturing Radiance counter and each win lowers it. After 3 losses in a row the next 50/50 is a win; after 2 there is a small extra chance; Capturing Radiance then counts as 1 loss (OneBST, 4M wishes). The chance at 2 is still unknown, so it is adjustable.</dd>
+        <dt>Weapon</dt>
+        <dd>75% featured, half of which is your chosen weapon. With Epitomized Path, one fate point guarantees the chosen weapon on the next 5★.</dd>
+        <dt>Whale mode</dt>
+        <dd>One or two characters and their signature weapons on one budget. Everyone gets C0 and R1 first, then each goes up to their goal in order. Character banners share pity; the weapon banner switches Epitomized Path to the next weapon (fate point back to 0), and a copy of the other featured weapon counts toward it. Starglitter is one pool.</dd>
+        <dt>Lucky, typical, unlucky</dt>
+        <dd>Lucky is what the best 10% of simulated runs reach, typical is the middle run, unlucky is the worst 10%.</dd>
+        <dt>Starglitter</dt>
+        <dd>5 starglitter buys one more fate of the banner's type. Two of the three banner 4★ characters are assumed to be C6; every other character you pull is owned and not maxed. A first copy of a character gives none. 4★ weapon 2; 5★ weapon 10; duplicate 4★ 2, after C6 5; duplicate 5★ 10, after C6 25.</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="foot">Fan-made tool, not affiliated with HoYoverse. Rates are community-measured estimates.</footer>
+  <script src="js/auth.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Typical primogem costs for Genshin Impact constellations and refinements, lucky to unlucky.">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:,">
+  <title>Typical recommendations · Wish Simulator</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">Wish Simulator</a>
+      <nav aria-label="Site"><a href="/">Simulator</a><a href="/recommendations.html" aria-current="page">Recommendations</a><button type="button" id="key-button" class="link">Access key</button></nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <h1>Typical recommendations</h1>
+      <p>What each goal usually costs, from nothing owned. Lucky is the best 10% of simulated runs, typical the middle run, unlucky the worst 10%. Starglitter refunds are included.</p>
+    </div>
+
+    <div class="rec-controls panel">
+      <div class="segmented" role="radiogroup" aria-label="Start">
+        <label><input type="radio" name="start" value="fresh" checked><span>Fresh start (on a 50/50)</span></label>
+        <label><input type="radio" name="start" value="guaranteed"><span>Guaranteed</span></label>
+      </div>
+      <p class="hint" id="start-note"></p>
+    </div>
+
+    <section id="rec" class="results" aria-live="polite">
+      <div class="empty panel"><p>Loading…</p></div>
+    </section>
+  </main>
+
+  <footer class="foot">Fan-made tool, not affiliated with HoYoverse. Rates are community-measured estimates.</footer>
+  <script src="js/auth.js" defer></script>
+  <script src="js/recommendations.js" defer></script>
+</body>
+</html>
